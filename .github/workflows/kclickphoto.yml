@@ -1,0 +1,78 @@
+name: Update ISD HR Advanced KClickPhoto
+
+on:
+  push:
+    branches:
+      - kclickphoto
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Deploy isd_hr_adv to Server
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.KCLICKPHOTO_HOST }}
+        username: ${{ secrets.KCLICKPHOTO_USERNAME }}
+        key: ${{ secrets.KCLICKPHOTO_SSH_KEY }}
+        script_stop: true
+        script: |
+          # Public repo: clone over https, no deploy key needed
+          if [ ! -d /home/odoo/addons-system/isd_hr_adv/.git ]; then
+            sudo -u odoo git clone https://github.com/IntelliSync-data/isd_hr_adv.git /home/odoo/addons-system/isd_hr_adv
+          fi
+          sudo -u odoo bash -c "cd /home/odoo/addons-system/isd_hr_adv && git fetch origin && git checkout -B kclickphoto origin/kclickphoto && git reset --hard origin/kclickphoto"
+
+          # Sync the module (including deletions), without the git files
+          sudo mkdir -p /opt/custom-addons/isd_hr_adv
+          sudo rsync -av --delete \
+            --exclude='.git' --exclude='.github' --exclude='__pycache__' \
+            /home/odoo/addons-system/isd_hr_adv/ /opt/custom-addons/isd_hr_adv/
+          sudo chown -R odoo:odoo /opt/custom-addons/isd_hr_adv
+
+    - name: Install or Update isd_hr_adv Module
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.KCLICKPHOTO_HOST }}
+        username: ${{ secrets.KCLICKPHOTO_USERNAME }}
+        key: ${{ secrets.KCLICKPHOTO_SSH_KEY }}
+        script: |
+          echo "Updating apps list..."
+          echo "env['ir.module.module'].update_list(); env.cr.commit()" | sudo -u odoo /odoo-venv/bin/python /odoo18/odoo-bin shell -c /odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} --no-http
+          # -i installs it the first time, -u updates it after that
+          echo "Installing / updating isd_hr_adv module..."
+          sudo -u odoo /odoo-venv/bin/python /odoo18/odoo-bin -c /odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} -i isd_hr_adv -u isd_hr_adv --stop-after-init --no-http
+          if [ $? -ne 0 ]; then
+            echo "Module install/update FAILED, last lines of the Odoo log:"
+            sudo tail -n 60 /var/log/odoo/odoo.log
+            exit 1
+          fi
+
+    - name: Restart Odoo Service
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.KCLICKPHOTO_HOST }}
+        username: ${{ secrets.KCLICKPHOTO_USERNAME }}
+        key: ${{ secrets.KCLICKPHOTO_SSH_KEY }}
+        script: |
+          sudo systemctl restart odoo
+
+    - name: Verify Odoo Service
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.KCLICKPHOTO_HOST }}
+        username: ${{ secrets.KCLICKPHOTO_USERNAME }}
+        key: ${{ secrets.KCLICKPHOTO_SSH_KEY }}
+        script: |
+          sleep 5
+          if sudo systemctl is-active --quiet odoo; then
+            echo "Odoo restarted successfully"
+          else
+            echo "Odoo failed to restart"
+            echo "=== systemctl status ==="
+            sudo systemctl status odoo --no-pager
+            echo "=== Last 50 lines of Odoo log ==="
+            sudo tail -n 50 /var/log/odoo/odoo.log
+            exit 1
+          fi

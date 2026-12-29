@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isd_hr_department_rate_list" model="ir.ui.view">
+        <field name="name">isd.hr.department.rate.list</field>
+        <field name="model">isd.hr.department.rate</field>
+        <field name="arch" type="xml">
+            <list string="Rates">
+                <field name="create_date"/>
+                <field name="department_id" optional="hide"/>
+                <field name="title"/>
+                <field name="description" optional="show"/>
+                <field name="rate" avg="Average"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isd_hr_department_rate_form" model="ir.ui.view">
+        <field name="name">isd.hr.department.rate.form</field>
+        <field name="model">isd.hr.department.rate</field>
+        <field name="arch" type="xml">
+            <form string="Rate">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="title" placeholder="Title"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="rate"/>
+                        </group>
+                        <group>
+                            <field name="create_date" invisible="not id"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_isd_hr_department_rate_search" model="ir.ui.view">
+        <field name="name">isd.hr.department.rate.search</field>
+        <field name="model">isd.hr.department.rate</field>
+        <field name="arch" type="xml">
+            <search string="Rates">
+                <field name="title"/>
+                <field name="description"/>
+                <field name="department_id"/>
+                <filter name="created_this_month" string="This Month"
+                        domain="[('create_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_month" string="Created Date" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_isd_hr_department_rate" model="ir.actions.act_window">
+        <field name="name">Rates</field>
+        <field name="res_model">isd.hr.department.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No rates yet</p>
+            <p>Rates sent by another website to the department API link show here.</p>
+        </field>
+    </record>
+</odoo>

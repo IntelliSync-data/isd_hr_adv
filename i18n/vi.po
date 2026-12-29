@@ -1,0 +1,190 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* isd_hr_adv
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:02+0000\n"
+"PO-Revision-Date: 2026-12-29 13:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_api_url
+msgid "API Link"
+msgstr "Link API"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_token
+msgid "API Token"
+msgstr "Token API"
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_list
+msgid "Average"
+msgstr "Trung bình"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_average
+msgid "Average Rate"
+msgstr "Điểm trung bình"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,help:isd_hr_adv.field_hr_department__rate_enabled
+msgid ""
+"Collect rates for this department from another website through the API."
+msgstr "Nhận đánh giá cho phòng ban này từ website khác qua API."
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__create_date
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_search
+msgid "Created Date"
+msgstr "Ngày tạo"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__create_uid
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: isd_hr_adv
+#: model:ir.model,name:isd_hr_adv.model_hr_department
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__department_id
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_search
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: isd_hr_adv
+#: model:ir.model,name:isd_hr_adv.model_isd_hr_department_rate
+msgid "Department Rate"
+msgstr "Đánh giá phòng ban"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__description
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_form
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+msgid "Generate Token"
+msgstr "Tạo token"
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+msgid "Generate one or type your own"
+msgstr "Bấm tạo hoặc tự nhập"
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_search
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__id
+msgid "ID"
+msgstr "ID"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__write_uid
+msgid "Last Updated by"
+msgstr "Người cập nhật"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lúc"
+
+#. module: isd_hr_adv
+#: model_terms:ir.actions.act_window,help:isd_hr_adv.action_isd_hr_department_rate
+msgid "No rates yet"
+msgstr "Chưa có đánh giá"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_enabled
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__rate
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_form
+msgid "Rate"
+msgstr "Đánh giá"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_count
+msgid "Rate Count"
+msgstr "Số đánh giá"
+
+#. module: isd_hr_adv
+#: model:ir.actions.act_window,name:isd_hr_adv.action_isd_hr_department_rate
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_ids
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_list
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_search
+msgid "Rates"
+msgstr "Đánh giá"
+
+#. module: isd_hr_adv
+#. odoo-python
+#: code:addons/isd_hr_adv/models/hr_department.py:0
+msgid "Rates of %s"
+msgstr "Đánh giá của %s"
+
+#. module: isd_hr_adv
+#: model_terms:ir.actions.act_window,help:isd_hr_adv.action_isd_hr_department_rate
+msgid "Rates sent by another website to the department API link show here."
+msgstr "Đánh giá do website khác gửi vào link API của phòng ban sẽ hiện ở đây."
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+msgid "Save the department to get the API link."
+msgstr "Lưu phòng ban để có link API."
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,help:isd_hr_adv.field_hr_department__rate_token
+msgid ""
+"Sent by the other website with each rate. Generate one or type your own (at "
+"least 16 characters)."
+msgstr "Website khác gửi kèm theo mỗi đánh giá. Bấm tạo hoặc tự nhập (ít nhất 16 ký tự)."
+
+#. module: isd_hr_adv
+#. odoo-python
+#: code:addons/isd_hr_adv/models/hr_department.py:0
+msgid ""
+"The API token of %(department)s must have at least %(length)s characters."
+msgstr "Token API của %(department)s phải có ít nhất %(length)s ký tự."
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+msgid "The other website will need the new token. Generate a new one?"
+msgstr "Website khác sẽ phải dùng token mới. Tạo token mới?"
+
+#. module: isd_hr_adv
+#. odoo-python
+#: code:addons/isd_hr_adv/models/hr_department_rate.py:0
+msgid "The rate cannot be negative."
+msgstr "Điểm đánh giá không được âm."
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_search
+msgid "This Month"
+msgstr "Tháng này"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__title
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_form
+msgid "Title"
+msgstr "Tiêu đề"

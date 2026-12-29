@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_department_form_isd_hr_adv" model="ir.ui.view">
+        <field name="name">hr.department.form.isd_hr_adv</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_plan_from_department']" position="after">
+                <button class="oe_stat_button" type="object" name="action_open_rates"
+                        icon="fa-star" invisible="not rate_enabled">
+                    <field string="Rates" name="rate_count" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='color']" position="after">
+                <field name="rate_enabled"/>
+                <label for="rate_token" invisible="not rate_enabled"/>
+                <div class="o_row" invisible="not rate_enabled">
+                    <field name="rate_token" widget="CopyClipboardChar"
+                           required="rate_enabled" placeholder="Generate one or type your own"/>
+                    <button name="action_generate_rate_token" type="object" string="Generate Token"
+                            class="btn-link" icon="fa-refresh"
+                            confirm="The other website will need the new token. Generate a new one?"
+                            invisible="not id"/>
+                </div>
+                <field name="rate_api_url" widget="CopyClipboardChar"
+                       invisible="not rate_enabled or not id"/>
+                <div colspan="2" class="text-muted" invisible="not rate_enabled or id">
+                    Save the department to get the API link.
+                </div>
+                <field name="rate_average" invisible="not rate_enabled or not rate_count"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
