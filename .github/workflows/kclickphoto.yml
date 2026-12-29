@@ -39,10 +39,14 @@ jobs:
         key: ${{ secrets.KCLICKPHOTO_SSH_KEY }}
         script: |
           echo "Updating apps list..."
-          echo "env['ir.module.module'].update_list(); env.cr.commit()" | sudo -u odoo /odoo-venv/bin/python /odoo18/odoo-bin shell -c /odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} --no-http
+          echo "env['ir.module.module'].update_list(); env.cr.commit()" | sudo -u odoo /opt/odoo-venv/bin/python /opt/odoo18/odoo-bin shell -c /etc/odoo/odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} --no-http
+          if [ $? -ne 0 ]; then
+            echo "update_list() FAILED"
+            exit 1
+          fi
           # -i installs it the first time, -u updates it after that
           echo "Installing / updating isd_hr_adv module..."
-          sudo -u odoo /odoo-venv/bin/python /odoo18/odoo-bin -c /odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} -i isd_hr_adv -u isd_hr_adv --stop-after-init --no-http
+          sudo -u odoo /opt/odoo-venv/bin/python /opt/odoo18/odoo-bin -c /etc/odoo/odoo.conf -d ${{ secrets.KCLICKPHOTO_DB_NAME }} -i isd_hr_adv -u isd_hr_adv --stop-after-init --no-http
           if [ $? -ne 0 ]; then
             echo "Module install/update FAILED, last lines of the Odoo log:"
             sudo tail -n 60 /var/log/odoo/odoo.log
