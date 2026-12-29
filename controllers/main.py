@@ -46,9 +46,10 @@ class DepartmentRateApi(http.Controller):
         area = (area or '').strip()
         department = request.env(su=True)['hr.department'].search(
             [('rate_area_ref', '=', area)], limit=1) if area else None
-        return self._create_rate(department, kwargs, 'area %s' % area)
+        # the app does not know the area name: the department name is added to the title
+        return self._create_rate(department, kwargs, 'area %s' % area, add_department=True)
 
-    def _create_rate(self, department, kwargs, where):
+    def _create_rate(self, department, kwargs, where, add_department=False):
         httpreq = request.httprequest
         data = dict(kwargs)
         if 'json' in (httpreq.mimetype or ''):
@@ -99,7 +100,7 @@ class DepartmentRateApi(http.Controller):
             with env.cr.savepoint():
                 record = env['isd.hr.department.rate'].create({
                     'department_id': department.id,
-                    'title': title,
+                    'title': '%s - %s' % (title, department.name) if add_department else title,
                     'description': description or False,
                     'rate': rate,
                 })

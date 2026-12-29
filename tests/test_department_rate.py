@@ -46,6 +46,7 @@ class TestDepartmentRate(HttpCase):
         response = self._post({'title': 'Good service', 'description': 'Fast and kind', 'rate': 4.5})
         self.assertEqual(response.status_code, 201, response.text)
         data = response.json()['data']
+        self.assertEqual(data['title'], 'Good service', 'the department link keeps the title as sent')
         rate = self.env['isd.hr.department.rate'].browse(data['id'])
         self.assertEqual(rate.department_id, self.department)
         self.assertEqual(rate.title, 'Good service')
@@ -89,6 +90,7 @@ class TestDepartmentRate(HttpCase):
             'rate_token': 'my-own-token-1234567890', 'rate_area_ref': '456'})
         response = self._post({'title': 'Booth', 'rate': 5}, url='/api/isd_hr_adv/area/123/rates')
         self.assertEqual(response.status_code, 201, response.text)
+        self.assertEqual(response.json()['data']['title'], 'Booth - Rated Department')
         self.assertEqual(response.json()['data']['department_id'], self.department.id)
         self.assertEqual(response.json()['data']['area'], '123')
         response = self._post({'title': 'Booth', 'rate': 4}, url='/api/isd_hr_adv/area/456/rates')

@@ -48,6 +48,6 @@ The PhotoApp knows the area (Khu vực) ID of the portal, not the department. Ty
 
 `POST https://your-odoo.com/api/isd_hr_adv/area/123/rates`
 
-Same token, body and answers as above, using the token of the department connected to that area (several departments may use the same token). `data.area` gives the area back. An area that is not connected, or whose department has Rate unticked, answers 404.
+The department name is added to the title: `"Booth 01"` is saved as `"Booth 01 - Lotte Phan Thiết"`. Same token, body and answers as above, using the token of the department connected to that area (several departments may use the same token). `data.area` gives the area back. An area that is not connected, or whose department has Rate unticked, answers 404.
 
 Browsers may call it from any site (CORS is open). A token put in a web page can be read by anyone who opens that page, so for a public site send the rate from its server.
