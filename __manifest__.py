@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ISD HR Advanced',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'category': 'ISD Modules',
     'summary': 'Extra features for the Employees app: department rates through an API',
     'description': """
@@ -14,6 +14,8 @@ Department rates
 * Tick "Rate" on a department to collect rates (title, description, score)
 * Each department has its own API token: generate one or type your own
 * Another website sends rates to the API link shown on the department
+* Connect Area: the area ID of the PhotoApp portal (for example 123). The app
+  sends rates to the area link and they land in this department
 * The Rates button on the department lists them, with the average score
     """,
     'author': 'ISD Development Team',

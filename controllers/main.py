@@ -32,10 +32,24 @@ class DepartmentRateApi(http.Controller):
     @http.route('/api/isd_hr_adv/department/<int:department_id>/rates', type='http',
                 auth='public', methods=['POST', 'OPTIONS'], csrf=False, save_session=False)
     def department_rate_create(self, department_id, **kwargs):
-        httpreq = request.httprequest
-        if httpreq.method == 'OPTIONS':
+        if request.httprequest.method == 'OPTIONS':
             return _answer({}, status=200)
+        department = request.env(su=True)['hr.department'].browse(department_id).exists()
+        return self._create_rate(department, kwargs, 'department %s' % department_id)
 
+    @http.route('/api/isd_hr_adv/area/<string:area>/rates', type='http',
+                auth='public', methods=['POST', 'OPTIONS'], csrf=False, save_session=False)
+    def area_rate_create(self, area, **kwargs):
+        """For the PhotoApp: the area ID of the portal is set as Connect Area on a department."""
+        if request.httprequest.method == 'OPTIONS':
+            return _answer({}, status=200)
+        area = (area or '').strip()
+        department = request.env(su=True)['hr.department'].search(
+            [('rate_area_ref', '=', area)], limit=1) if area else None
+        return self._create_rate(department, kwargs, 'area %s' % area)
+
+    def _create_rate(self, department, kwargs, where):
+        httpreq = request.httprequest
         data = dict(kwargs)
         if 'json' in (httpreq.mimetype or ''):
             try:
@@ -54,13 +68,12 @@ class DepartmentRateApi(http.Controller):
             token = str(data.get('token') or '').strip()
 
         env = request.env(su=True)
-        department = env['hr.department'].browse(department_id).exists()
         if not department or not department.rate_enabled:
             return _error(404, 'Department not found or rates are turned off.')
         if not token or not department.rate_token or not hmac.compare_digest(
                 token.encode(), department.rate_token.encode()):
-            _logger.warning('isd_hr_adv: rate for department %s with a wrong token from %s',
-                            department_id, httpreq.remote_addr)
+            _logger.warning('isd_hr_adv: rate for %s with a wrong token from %s',
+                            where, httpreq.remote_addr)
             return _error(401, 'Wrong token.')
 
         title = str(data.get('title') or '').strip()
@@ -99,6 +112,7 @@ class DepartmentRateApi(http.Controller):
                 'id': record.id,
                 'department_id': department.id,
                 'department': department.name,
+                'area': department.rate_area_ref or '',
                 'title': record.title,
                 'description': record.description or '',
                 'rate': record.rate,

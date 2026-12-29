@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:02+0000\n"
-"PO-Revision-Date: 2026-12-29 13:02+0000\n"
+"POT-Creation-Date: 2026-12-29 14:02+0000\n"
+"PO-Revision-Date: 2026-12-29 14:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi_VN\n"
@@ -25,6 +25,17 @@ msgstr "Link API"
 #: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_token
 msgid "API Token"
 msgstr "Token API"
+
+#. module: isd_hr_adv
+#. odoo-python
+#: code:addons/isd_hr_adv/models/hr_department.py:0
+msgid "Area %(area)s is already connected to %(department)s."
+msgstr "Khu vực %(area)s đã được kết nối với %(department)s."
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_area_api_url
+msgid "Area API Link"
+msgstr "Link API theo khu vực"
 
 #. module: isd_hr_adv
 #: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_list
@@ -46,6 +57,17 @@ msgstr "Nhận đánh giá cho phòng ban này từ website khác qua API."
 #: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__company_id
 msgid "Company"
 msgstr "Công ty"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,field_description:isd_hr_adv.field_hr_department__rate_area_ref
+msgid "Connect Area"
+msgstr "Kết nối Khu vực"
+
+#. module: isd_hr_adv
+#. odoo-python
+#: code:addons/isd_hr_adv/models/hr_department.py:0
+msgid "Connect Area of %s may only have letters, digits, - and _ (up to 64)."
+msgstr "Kết nối Khu vực của %s chỉ được có chữ, số, - và _ (tối đa 64 ký tự)."
 
 #. module: isd_hr_adv
 #: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__create_date
@@ -100,6 +122,13 @@ msgstr "Nhóm theo"
 #: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__id
 msgid "ID"
 msgstr "ID"
+
+#. module: isd_hr_adv
+#: model:ir.model.fields,help:isd_hr_adv.field_hr_department__rate_area_ref
+msgid ""
+"ID of the area (Khu vực) in the PhotoApp portal, for example 123. The app "
+"sends rates with this ID and they land in this department."
+msgstr "ID khu vực trên portal PhotoApp, ví dụ 123. App gửi đánh giá kèm ID này thì đánh giá vào phòng ban này."
 
 #. module: isd_hr_adv
 #: model:ir.model.fields,field_description:isd_hr_adv.field_isd_hr_department_rate__write_uid
@@ -188,3 +217,8 @@ msgstr "Tháng này"
 #: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_isd_hr_department_rate_form
 msgid "Title"
 msgstr "Tiêu đề"
+
+#. module: isd_hr_adv
+#: model_terms:ir.ui.view,arch_db:isd_hr_adv.view_department_form_isd_hr_adv
+msgid "e.g. 123"
+msgstr "vd: 123"

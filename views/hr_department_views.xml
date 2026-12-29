@@ -24,6 +24,9 @@
                 </div>
                 <field name="rate_api_url" widget="CopyClipboardChar"
                        invisible="not rate_enabled or not id"/>
+                <field name="rate_area_ref" invisible="not rate_enabled" placeholder="e.g. 123"/>
+                <field name="rate_area_api_url" widget="CopyClipboardChar"
+                       invisible="not rate_enabled or not rate_area_ref"/>
                 <div colspan="2" class="text-muted" invisible="not rate_enabled or id">
                     Save the department to get the API link.
                 </div>

@@ -37,9 +37,17 @@ Answers:
 
 | Status | When |
 |---|---|
-| 201 | Created: `{"success": true, "data": {"id", "department_id", "department", "title", "description", "rate", "created_date"}}` (`created_date` in UTC) |
+| 201 | Created: `{"success": true, "data": {"id", "department_id", "department", "area", "title", "description", "rate", "created_date"}}` (`created_date` in UTC) |
 | 400 | Missing or wrong field: `{"success": false, "error": "..."}` |
 | 401 | Wrong or missing token |
 | 404 | No such department, or Rate is not ticked |
+
+### By area (PhotoApp)
+
+The PhotoApp knows the area (Khu vực) ID of the portal, not the department. Type that ID in **Connect Area** on the department (for example `123`). One area goes to one department only. The app then posts to the **Area API Link**:
+
+`POST https://your-odoo.com/api/isd_hr_adv/area/123/rates`
+
+Same token, body and answers as above, using the token of the department connected to that area (several departments may use the same token). `data.area` gives the area back. An area that is not connected, or whose department has Rate unticked, answers 404.
 
 Browsers may call it from any site (CORS is open). A token put in a web page can be read by anyone who opens that page, so for a public site send the rate from its server.

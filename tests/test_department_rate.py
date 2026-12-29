@@ -78,3 +78,33 @@ class TestDepartmentRate(HttpCase):
         self.department.rate_enabled = False
         self.assertEqual(self._post({'title': 'A', 'rate': 5}).status_code, 404)
         self.assertEqual(self.department.rate_count, 0)
+
+    def test_area_api(self):
+        self.department.rate_area_ref = ' 123 '
+        self.assertEqual(self.department.rate_area_ref, '123')
+        self.assertTrue(self.department.rate_area_api_url.endswith('/api/isd_hr_adv/area/123/rates'))
+        # same token typed on another department is fine
+        other = self.env['hr.department'].create({
+            'name': 'Other', 'rate_enabled': True,
+            'rate_token': 'my-own-token-1234567890', 'rate_area_ref': '456'})
+        response = self._post({'title': 'Booth', 'rate': 5}, url='/api/isd_hr_adv/area/123/rates')
+        self.assertEqual(response.status_code, 201, response.text)
+        self.assertEqual(response.json()['data']['department_id'], self.department.id)
+        self.assertEqual(response.json()['data']['area'], '123')
+        response = self._post({'title': 'Booth', 'rate': 4}, url='/api/isd_hr_adv/area/456/rates')
+        self.assertEqual(response.json()['data']['department_id'], other.id)
+        self.assertEqual(self._post({'title': 'A', 'rate': 5}, url='/api/isd_hr_adv/area/999/rates').status_code, 404)
+        self.assertEqual(self._post({'title': 'A', 'rate': 5}, token='wrong-token-1234567890',
+                                    url='/api/isd_hr_adv/area/123/rates').status_code, 401)
+        self.assertEqual(self.department.rate_count, 1)
+        self.assertEqual(other.rate_count, 1)
+
+    def test_area_ref_unique_and_clean(self):
+        self.department.rate_area_ref = '123'
+        with self.assertRaises(ValidationError):
+            self.env['hr.department'].create({'name': 'Dup', 'rate_area_ref': '123'})
+        with self.assertRaises(ValidationError):
+            self.env['hr.department'].create({'name': 'Bad', 'rate_area_ref': '12/3'})
+        self.department.rate_area_ref = ''
+        self.assertFalse(self.department.rate_area_ref)
+        self.env['hr.department'].create({'name': 'Now free', 'rate_area_ref': '123'})
